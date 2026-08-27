@@ -32,3 +32,6 @@ run_out/*.mp4
 verify_out/
 CONCLUSIONS.pdf
 CONCLUSIONS.html
+
+# script run logs
+*.log
