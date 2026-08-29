@@ -63,6 +63,10 @@ Girl,brightness,0.05,0.7
 Girl,gaussian_blur,0.05,1.0
 Girl,motion_blur,0.05,3.0
 Girl,occlusion,0.05,
+Human4,brightness,0.694,
+Human4,gaussian_blur,0.694,3.0
+Human4,motion_blur,0.694,11.0
+Human4,occlusion,0.694,0.45
 Human6,brightness,0.8994,
 Human6,gaussian_blur,0.8994,7.0
 Human6,motion_blur,0.8994,19.0

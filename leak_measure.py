@@ -52,9 +52,8 @@ from PIL import Image
 from ultralytics import YOLO
 
 from corruptions import motion_blur, gaussian_blur, brightness, occlusion
+from otb_io import OTB_DIR, has_sequence, iou_boxes, load_gt
 
-OTB_DIR = Path("ds/OTB-dataset/OTB_downloads")
-CATALOG = Path("dataset_catalog.csv")
 OUT_DIR = Path("leak_out")
 MODEL = "yolo11n.pt"
 CONF_FLOOR = 0.001
@@ -132,30 +131,7 @@ def auto_device(pref=None):
     return "cpu"
 
 
-# -- geometry -----------------------------------------------------------------
-
-def load_gt(seq_dir: Path):
-    boxes = []
-    with open(seq_dir / "groundtruth_rect.txt") as f:
-        for line in f:
-            parts = [p for p in re.split(r"[,\s]+", line.strip()) if p]
-            if len(parts) < 4:
-                continue
-            x, y, w, h = (float(p) for p in parts[:4])
-            boxes.append((x, y, x + w, y + h))
-    return boxes
-
-
-def iou_boxes(a, b):
-    ix1, iy1 = max(a[0], b[0]), max(a[1], b[1])
-    ix2, iy2 = min(a[2], b[2]), min(a[3], b[3])
-    iw, ih = max(0.0, ix2 - ix1), max(0.0, iy2 - iy1)
-    inter = iw * ih
-    if inter <= 0:
-        return 0.0
-    ua = (a[2]-a[0])*(a[3]-a[1]) + (b[2]-b[0])*(b[3]-b[1]) - inter
-    return inter / ua if ua > 0 else 0.0
-
+# -- geometry ----------------------------------------------------------------
 
 def crop_target(img, box, pad=CROP_PAD):
     h, w = img.shape[:2]
@@ -386,8 +362,7 @@ def main():
         writer = csv.DictWriter(f, fieldnames=FIELDS)
         writer.writeheader()
         for seq_dir in seq_dirs:
-            if not (seq_dir / "img").exists() or \
-               not (seq_dir / "groundtruth_rect.txt").exists():
+            if not has_sequence(seq_dir):
                 continue
             print(f"\n[{seq_dir.name}] target = {TARGET_LABEL.get(seq_dir.name,'?')}")
             total += run_sequence(seq_dir.name, seq_dir, det, clip, args, writer)
