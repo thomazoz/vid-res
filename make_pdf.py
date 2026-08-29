@@ -42,7 +42,8 @@ th, td { border: 1px solid #cfcfcf; padding: 5px 8px; text-align: left;
          vertical-align: top; }
 th { background: #eef1f5; font-weight: 600; }
 tr:nth-child(even) td { background: #fafbfc; }
-tr, table, pre, blockquote { page-break-inside: avoid; }
+img { max-width: 100%; height: auto; display: block; margin: 10px auto; }
+tr, table, pre, blockquote, img { page-break-inside: avoid; }
 h1, h2, h3 { page-break-after: avoid; }
 """
 

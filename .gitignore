@@ -32,3 +32,10 @@ run_out/*.mp4
 verify_out/
 CONCLUSIONS.pdf
 CONCLUSIONS.html
+
+# script run logs
+*.log
+
+# generated report renders (rebuild with make_pdf.py)
+FINAL_REPORT.html
+FINAL_REPORT.pdf
